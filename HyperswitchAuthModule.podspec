@@ -1,6 +1,7 @@
 require "json"
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
+provider = package.dig('hyperswitch', 'ios', 'authProvider') || 'core'
 
 Pod::Spec.new do |s|
   s.name         = "HyperswitchAuthModule"
@@ -14,6 +15,16 @@ Pod::Spec.new do |s|
   s.source       = { :git => "https://github.com/Shivam25092001/react-native-hyperswitch-auth-module.git", :tag => "#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
+
+  if provider == 'netcetera'
+    s.dependency "hyperswitch-authentication-sdk-ios/netcetera3ds"
+  elsif provider == 'trident'
+    s.dependency "hyperswitch-authentication-sdk-ios/trident"
+  elsif provider == 'cardinal'
+    s.dependency "hyperswitch-authentication-sdk-ios/cardinal"
+  else
+    s.dependency "hyperswitch-authentication-sdk-ios"
+  end
 
 # Use install_modules_dependencies helper to install the dependencies if React Native version >=0.71.0.
 # See https://github.com/facebook/react-native/blob/febf6b7f33fdb4904669f99d795eba4c0f95d7bf/scripts/cocoapods/new_architecture.rb#L79.

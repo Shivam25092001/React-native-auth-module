@@ -26,6 +26,11 @@
     "@types/react": "^19.0.0",
     "react-native-builder-bob": "^0.40.13"
   },
+  "hyperswitch": {
+    "ios": {
+      "authProvider": "cardinal"
+    }
+  },
   "engines": {
     "node": ">=18"
   }
